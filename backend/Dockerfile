@@ -1,6 +1,17 @@
-FROM python:3.10-slim
+# Use lightweight Python base image
+FROM python:3.11-slim
+
+# Set working directory
 WORKDIR /app
-COPY requirements.txt .
-RUN pip install -r requirements.txt
+
+# Copy files
 COPY . .
+
+# Install dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Expose backend port
+EXPOSE 8000
+
+# Run FastAPI app
 CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
